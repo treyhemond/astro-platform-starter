@@ -1,28 +1,26 @@
 // Small, dependency-free progressive enhancements. The site works without any of this;
-// each feature is opt-in via a data attribute so new markup can reuse it.
+// each feature is opt-in via a data attribute.
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** Header: add a backdrop once the page is scrolled, and drive the mobile menu. */
+/** Header: turn solid once the page is scrolled, and drive the mobile menu. */
 function initHeader() {
     const header = document.querySelector<HTMLElement>('[data-header]');
     if (!header) return;
 
-    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
     const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
     const menu = header.querySelector<HTMLElement>('[data-menu]');
+    const sync = () => header.toggleAttribute('data-solid', window.scrollY > 24 || (menu !== null && !menu.hidden));
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
     if (!toggle || !menu) return;
 
     const setOpen = (open: boolean) => {
         toggle.setAttribute('aria-expanded', String(open));
         menu.hidden = !open;
-        header.toggleAttribute('data-scrolled', open || window.scrollY > 8);
+        sync();
     };
 
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setOpen(menu.hidden));
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !menu.hidden) {
@@ -30,94 +28,60 @@ function initHeader() {
             toggle.focus();
         }
     });
-    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    window.matchMedia('(min-width: 640px)').addEventListener('change', (e) => e.matches && setOpen(false));
 }
 
-/** [data-reveal]: fade elements up as they scroll into view. Optional data-reveal-delay="120" (ms). */
-function initReveal() {
-    const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
-        elements.forEach((el) => el.classList.add('is-visible'));
-        return;
-    }
+/**
+ * [data-gauge]: the depth gauge on the home page. Each link points at a section and carries its depth in feet.
+ * The marker slides between the links as the matching sections scroll by.
+ */
+function initGauge() {
+    const gauge = document.querySelector<HTMLElement>('[data-gauge]');
+    if (!gauge) return;
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            }
-        },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
-    );
-
-    elements.forEach((el) => {
-        if (el.dataset.revealDelay) el.style.setProperty('--reveal-delay', `${el.dataset.revealDelay}ms`);
-        observer.observe(el);
+    const readout = gauge.querySelector<HTMLElement>('[data-gauge-readout]')!;
+    const stops = Array.from(gauge.querySelectorAll<HTMLAnchorElement>('a[data-depth]')).flatMap((link) => {
+        const section = document.getElementById(link.hash.slice(1));
+        return section ? [{ link, section, depth: Number(link.dataset.depth) }] : [];
     });
-}
+    if (stops.length < 2) return;
 
-/** [data-spotlight]: a soft glow that follows the cursor across a card. */
-function initSpotlight() {
-    document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((el) => {
-        el.addEventListener('pointermove', (e) => {
-            const rect = el.getBoundingClientRect();
-            el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-            el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-        });
-    });
-}
+    let tops: number[] = [];
+    let queued = false;
 
-/** [data-rotator]: cycle the data-active attribute through its children (styling lives in the markup). */
-function initRotator() {
-    if (prefersReducedMotion) return;
+    const measure = () => {
+        const end = document.documentElement.scrollHeight - window.innerHeight;
+        tops = stops.map(({ section }) => Math.min(section.getBoundingClientRect().top + window.scrollY - 96, end));
+        tops[0] = 0;
+    };
 
-    document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((el) => {
-        const items = Array.from(el.children);
-        if (items.length < 2) return;
+    const draw = () => {
+        queued = false;
+        const y = window.scrollY;
+        let i = tops.findLastIndex((top) => y >= top - 1);
+        i = Math.max(0, i);
+        const next = Math.min(i + 1, stops.length - 1);
+        const span = tops[next] - tops[i];
+        const t = span > 0 ? Math.min(1, (y - tops[i]) / span) : 0;
+        const depth = stops[i].depth + (stops[next].depth - stops[i].depth) * t;
 
-        let index = 0;
-        window.setInterval(() => {
-            items[index].removeAttribute('data-active');
-            index = (index + 1) % items.length;
-            items[index].setAttribute('data-active', '');
-        }, 2600);
-    });
-}
+        gauge.style.setProperty('--at', String((i + t) / (stops.length - 1)));
+        readout.textContent = `${Math.round(depth)} ft`;
+        const active = Math.round(i + t);
+        stops.forEach(({ link }, n) => (n === active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current')));
+    };
 
-/** [data-count="5000"]: count up from zero when scrolled into view. Optional data-prefix / data-suffix wrap the number. */
-function initCountUp() {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    const queue = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(draw);
+    };
 
-    const format = new Intl.NumberFormat('en-US');
-    const observer = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                observer.unobserve(entry.target);
-
-                const el = entry.target as HTMLElement;
-                const target = Number(el.dataset.count);
-                const finalText = el.textContent;
-                const { prefix = '', suffix = '' } = el.dataset;
-                const duration = 1400;
-                const start = performance.now();
-
-                const tick = (now: number) => {
-                    const progress = Math.min((now - start) / duration, 1);
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    el.textContent = `${prefix}${format.format(Math.round(target * eased))}${suffix}`;
-                    if (progress < 1) requestAnimationFrame(tick);
-                    else el.textContent = finalText;
-                };
-                requestAnimationFrame(tick);
-            }
-        },
-        { threshold: 0.6 }
-    );
-
-    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => observer.observe(el));
+    new ResizeObserver(() => {
+        measure();
+        queue();
+    }).observe(document.body);
+    window.addEventListener('scroll', queue, { passive: true });
 }
 
 /** [data-copy="text"]: copy to the clipboard. Buttons start hidden and are only shown when the Clipboard API exists. */
@@ -135,7 +99,7 @@ function initCopy() {
                 return;
             }
             button.setAttribute('data-copied', '');
-            if (status) status.textContent = 'Copied!';
+            if (status) status.textContent = 'Copied';
             window.setTimeout(() => {
                 button.removeAttribute('data-copied');
                 if (status) status.textContent = idleText;
@@ -153,9 +117,6 @@ function initPrint() {
 }
 
 initHeader();
-initReveal();
-initSpotlight();
-initRotator();
-initCountUp();
+initGauge();
 initCopy();
 initPrint();

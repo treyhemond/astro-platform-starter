@@ -11,10 +11,7 @@ export default defineConfig({
     // Prefetch internal links on hover so page navigation feels instant.
     prefetch: true,
     integrations: [
-        sitemap({
-            // Keep the semi-hidden After Hours section out of the sitemap.
-            filter: (page) => !new URL(page).pathname.startsWith('/after-hours')
-        })
+        sitemap()
     ],
     markdown: {
         shikiConfig: {

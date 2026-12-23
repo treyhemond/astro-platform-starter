@@ -1,0 +1,31 @@
+<svg viewBox="0 0 640 420" aria-hidden="true">
+    <defs>
+        <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#ffd55c"></stop><stop offset="1" stop-color="#e89a1c"></stop></linearGradient>
+        <linearGradient id="beam" x1="1" x2="0"><stop stop-color="#ffeeb0" stop-opacity=".42"></stop><stop offset="1" stop-color="#ffeeb0" stop-opacity="0"></stop></linearGradient>
+        <radialGradient id="glow"><stop stop-color="#ff8d93" stop-opacity=".5"></stop><stop offset="1" stop-color="#ff8d93" stop-opacity="0"></stop></radialGradient>
+        <linearGradient id="bell" x2="0" y2="1"><stop stop-color="#ffc2ae"></stop><stop offset="1" stop-color="#f0607c"></stop></linearGradient>
+        <g id="jelly">
+            <circle r="74" fill="url(#glow)"></circle>
+            <path d="M-16 8q-8 20 0 36t-2 30M-4 8q8 22 0 40t2 32M10 8q-6 20 2 36t-2 26" fill="none" stroke="#ff9fa8" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M-28 8a28 32 0 0 1 56 0q-7 7-14 0t-14 0t-14 0t-14 0z" fill="url(#bell)"></path>
+            <path d="M-16-6a16 17 0 0 1 13-12" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".8"></path>
+        </g>
+    </defs>
+    <path d="M246 216 0 120V400L246 256z" fill="url(#beam)"></path>
+    <g class="bob">
+        <path d="M376 116h84v-40H440V44H398v32h-22z" fill="#c97a10"></path><path d="M384 34h70v18h-70z" fill="#e89a1c"></path>
+        <path d="M560 206 622 158V312l-62-48z" fill="#c97a10"></path><path d="M606 200h20v70h-20z" fill="#e89a1c"></path>
+        <ellipse cx="410" cy="236" rx="176" ry="122" fill="url(#hull)"></ellipse>
+        <path d="M244 276Q410 336 576 276Q536 358 410 358T244 276z" fill="#c97a10" opacity=".7"></path>
+        <path d="M282 168Q340 128 420 128" fill="none" stroke="#fff3c4" stroke-width="9" stroke-linecap="round"></path>
+        <circle cx="410" cy="228" r="68" fill="#8a5410"></circle><circle cx="410" cy="228" r="56" fill="#0f4c78"></circle>
+        <!-- a paddle and ball on the shelf inside -->
+        <g transform="translate(404 226) rotate(-32)"><path d="M-7 22H7l3 30h-20z" fill="#d9a566"></path><circle r="27" fill="#e8553a"></circle><path d="M-25 10Q0 22 25 10A27 27 0 0 1-25 10z" fill="#d9a566"></path></g>
+        <circle cx="444" cy="244" r="9" fill="#fff"></circle>
+        <path d="M368 200Q382 180 404 176" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"></path>
+        <g fill="#8a5410"><circle cx="314" cy="232" r="6"></circle><circle cx="506" cy="232" r="6"></circle><circle cx="326" cy="284" r="6"></circle><circle cx="494" cy="284" r="6"></circle></g>
+        <ellipse cx="240" cy="236" rx="16" ry="24" fill="#fff6d2"></ellipse>
+    </g>
+    <g class="float"><use href="#jelly" transform="translate(196 74)"></use></g>
+    <g class="float float-2"><use href="#jelly" transform="translate(102 316) scale(.720)"></use></g>
+</svg>

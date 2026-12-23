@@ -23,13 +23,8 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Keep the semi-hidden After Hours section out of search engines (the pages also carry a robots meta tag).
-[[headers]]
-  for = "/after-hours"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/after-hours/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+# The blog was removed in the 2026 redesign; send old links home.
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301

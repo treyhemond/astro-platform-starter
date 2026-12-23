@@ -1,31 +1,31 @@
 ---
 title: Statewide virtual fundraisers
-description: Planned and ran two statewide virtual fundraisers featuring Florida senators and representatives, while leading a volunteer team and making thousands of voter calls.
+description: I planned two online fundraisers with Florida state legislators, led ten volunteers and made thousands of voter calls, all from home.
 category: Campaigns & Organizing
 role: Field Organizer
 org: Florida Democratic Party
 period: Jun 2020 – Nov 2020
 date: 2020-11-01
-featured: true
+art: whale
 metrics:
   - value: $10K+
     label: Raised across two statewide events
   - value: 5,000+
-    label: Voter contact calls, personally
+    label: Voter calls I made myself
   - value: '10'
     label: Volunteers recruited, trained and led
 ---
 
-## The context
+## The job
 
-Field organizing for the Florida Democratic Party from June through November 2020.
+I was a field organizer from June through November 2020. The work was fully remote, so every event, training and conversation had to happen by phone, text or video.
 
-## What I did
+## Raising money online
 
-- Planned and executed **2 statewide virtual fundraisers** featuring Florida senators and representatives.
-- Recruited, trained and led a team of **10 volunteers**.
-- Personally made **5,000+ voter contact calls**.
+I planned and ran two statewide virtual fundraisers featuring Florida state senators and representatives. Together they raised **more than $10,000**.
 
-## Results
+## Reaching voters
 
-- Raised **$10,000+** through the two fundraisers.
+I recruited ten volunteers and trained them on call scripts and NGP VAN, the voter database campaigns use. We ran phone banks and text banks alongside the Alachua County Democrats.
+
+I tracked our voter contacts and volunteer recruitment against weekly goals and reported the results to my supervisor. I also made **more than 5,000 calls** myself.

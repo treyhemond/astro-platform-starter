@@ -1,26 +1,194 @@
 ---
+// The dive: one page that sinks from the Gulf surface to the sea floor. Work is in the shallows, personal things are deeper.
+// Each result appears once. Organization names stay in the stories (/work) and the résumé.
+import { Image } from 'astro:assets';
+import '../styles/dive.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import PressStrip from '../components/home/PressStrip.astro';
-import About from '../components/home/About.astro';
-import FeaturedWork from '../components/home/FeaturedWork.astro';
-import Experience from '../components/home/Experience.astro';
-import Education from '../components/home/Education.astro';
-import Contact from '../components/home/Contact.astro';
+import CopyButton from '../components/ui/CopyButton.astro';
+import FishSymbol from '../components/dive/FishSymbol.astro';
+import School from '../components/dive/School.astro';
+import Reef from '../components/dive/Reef.astro';
+import Whale from '../components/dive/Whale.astro';
+import Submarine from '../components/dive/Submarine.astro';
+import Chest from '../components/dive/Chest.astro';
+import Gauge from '../components/dive/Gauge.astro';
+import headshot from '../assets/headshot.jpg';
+import { site } from '../config/site';
+import { resume, formatMonth } from '../data/resume';
 import { personSchema } from '../lib/schema';
+
+const stops = [
+    { id: 'surface', label: 'Surface', depth: 0 },
+    { id: 'sales', label: 'Sales', depth: 15 },
+    { id: 'press', label: 'Press', depth: 30 },
+    { id: 'organizing', label: 'Organizing', depth: 60 },
+    { id: 'off-the-clock', label: 'School and road trips', depth: 90 },
+    { id: 'contact', label: 'Contact', depth: 120 }
+];
 ---
 
-<!--
-  Home page sections are independent components — reorder, remove or add new ones here.
-  Also available: LatestPosts (src/components/home/LatestPosts.astro), worth adding once there are a few posts.
--->
-<BaseLayout>
+<BaseLayout shore={false}>
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema(Astro.site))} />
-    <Hero />
-    <PressStrip />
-    <About />
-    <FeaturedWork />
-    <Experience />
-    <Education />
-    <Contact />
+
+    <FishSymbol />
+    <div class="dive">
+        <section id="surface">
+            <div class="sky">
+                <svg class="cloud" style="left:6%;top:38%" viewBox="0 0 160 60" aria-hidden="true"><path d="M8 58H146a22 22 0 0 0-26-26a36 36 0 0 0-66-8a24 24 0 0 0-34 14a18 18 0 0 0-12 20z" fill="#fff" opacity=".8"></path></svg>
+                <svg class="cloud" style="left:52%;top:20%;scale:.7" viewBox="0 0 160 60" aria-hidden="true"><path d="M8 58H146a22 22 0 0 0-26-26a36 36 0 0 0-66-8a24 24 0 0 0-34 14a18 18 0 0 0-12 20z" fill="#fff" opacity=".8"></path></svg>
+                <div class="sun"></div>
+                <div class="far"><div class="waves"></div></div>
+                <div class="buoy">
+                    <svg viewBox="0 0 220 220" aria-hidden="true">
+                        <circle cx="110" cy="110" r="108" fill="#e8553a"></circle>
+                        <circle cx="110" cy="110" r="94" fill="none" stroke="#fff" stroke-width="28" stroke-dasharray="46 101.650" stroke-dashoffset="23"></circle>
+                        <circle cx="110" cy="110" r="106.500" fill="none" stroke="#b93d26" stroke-width="3"></circle>
+                        <circle cx="110" cy="110" r="80" fill="#fff"></circle>
+                    </svg>
+                    <Image src={headshot} alt="Trey Hemond, smiling outdoors" width={440} height={440} loading="eager" fetchpriority="high" />
+                </div>
+            </div>
+            <div class="sea">
+                <div class="waves"></div>
+                <div class="container-page">
+                    <h1>I win customers and earn headlines.</h1>
+                    <p class="text">I'm Trey. I work in sales and communications in {resume.location.city}, Florida, and I'm looking for my next role.</p>
+                    <div class="contact-list">
+                        <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+                        <a class="btn btn-ghost" href="/resume">View résumé</a>
+                    </div>
+                    <svg class="hero-fish" viewBox="0 0 340 170" aria-hidden="true">
+                        <g class="swim" style="--body:#ffc93c;--fin:#e89a1c">
+                            <use href="#fish" transform="translate(70 96)"></use><use href="#fish" transform="translate(178 50) scale(.850)"></use>
+                            <use href="#fish" transform="translate(186 132) scale(.700)"></use><use href="#fish" transform="translate(286 88) scale(1.050)"></use>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="sales" class="sales">
+            <div class="container-page split">
+                <div>
+                    <p class="huge">#1</p>
+                    <h2 class="mt-10">in sales, every month</h2>
+                    <p class="text">
+                        I sold products and service plans at an authorized AT&amp;T retailer. I led my peers every month I was there and kept beating both my own targets and the store's.
+                    </p>
+                    <p class="text">I ask what someone needs, then match them with a plan that fits. I've also worked catered weddings and corporate events since 2016.</p>
+                    <a class="link mt-3" href="/work/number-one-in-sales">Read the sales story</a>
+                </div>
+                <School />
+            </div>
+        </section>
+
+        <section id="press" class="press">
+            <div class="container-page split">
+                <div class="text-block">
+                    <h2>National press for a campus group</h2>
+                    <ul class="outlets">
+                        <li>The Wall Street Journal</li>
+                        <li>Associated Press</li>
+                        <li>ABC News (Australia)</li>
+                    </ul>
+                    <p class="text">
+                        I ran public relations for 100+ members through a presidential election year. I wrote the press releases, set up the interviews and handled crises. Attendance and membership
+                        grew about 20%.
+                    </p>
+                    <a class="link mt-3" href="/work/earning-national-press">Read the press story and coverage</a>
+                </div>
+                <div class="reef"><Reef /></div>
+            </div>
+        </section>
+
+        <section id="organizing" class="organizing">
+            <div class="container-page">
+                <div class="whale"><Whale /></div>
+                <h2>I get people to pick up, sign up and give</h2>
+                <dl class="figures">
+                    <div><dt>raised in two statewide virtual fundraisers</dt><dd>$10,000+</dd></div>
+                    <div><dt>voter calls I made myself</dt><dd>5,000+</dd></div>
+                    <div><dt>new voters registered</dt><dd>200+</dd></div>
+                    <div><dt>volunteers recruited, trained and led</dt><dd>10</dd></div>
+                </dl>
+                <div class="mt-8 flex flex-wrap gap-x-8">
+                    <a class="link" href="/work/statewide-virtual-fundraisers">Read the fundraiser story</a>
+                    <a class="link" href="/work/founding-a-student-organization">Read the voter registration story</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="off-the-clock" class="deep">
+            <div class="container-page">
+                <div class="split wide-right">
+                    <div>
+                        <h2>Eleven months alone on the road</h2>
+                        <p class="text">From 2022 to 2023 I drove a solo trip through 20 states and 15 national parks.</p>
+                    </div>
+                    <Submarine />
+                </div>
+                <div class="facts">
+                    <div>
+                        <h3>School</h3>
+                        <ul>
+                            {
+                                resume.education.map((item) => (
+                                    <li>
+                                        <p>
+                                            {item.degree}
+                                            <br />
+                                            <span class="text-[#a9c9de]">
+                                                {item.school}, {formatMonth(item.date)}
+                                            </span>
+                                        </p>
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Student government</h3>
+                        <p>As Student Government President at St. Petersburg College, I secured funding for 20+ student organizations and led homecoming for 500+ students.</p>
+                    </div>
+                    <div>
+                        <h3>Table tennis</h3>
+                        <p>As treasurer of the University of Florida club, I managed a $4,000+ yearly budget and ran a tournament that raised $800+.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="floor">
+            <div class="container-page split">
+                <div>
+                    <h2>You reached the bottom. Say hello.</h2>
+                    <p class="text">Hiring for sales or communications, or just want to talk? Email is the fastest way to reach me.</p>
+                    <div class="contact-list">
+                        <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
+                        <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+                        <CopyButton value={site.email} label="to clipboard" />
+                    </div>
+                </div>
+                <a class="chest" href={site.afterHours.href}>
+                    <Chest />
+                    <strong>{site.afterHours.title}</strong>
+                    <span>Games and side projects</span>
+                </a>
+            </div>
+            <div class="ground" aria-hidden="true">
+                <svg viewBox="0 0 1440 240" preserveAspectRatio="xMinYMax slice">
+                    <path d="M0 130Q220 70 480 112T960 104T1440 96V240H0z" fill="#0c3355"></path>
+                    <g fill="none" stroke-linecap="round">
+                        <path d="M150 168V74M150 128Q108 122 108 78M150 112Q190 106 190 58" stroke="#c9503a" stroke-width="16"></path>
+                        <path d="M1270 160V60M1270 118Q1228 110 1230 66M1270 100Q1312 94 1310 44" stroke="#8a62b5" stroke-width="15"></path>
+                        <path d="M330 170q-18-34 0-62t-4-54M356 172q16-30 0-54t6-46M1040 166q-18-34 0-62t-4-54M1070 168q16-30 0-54t6-40" stroke="#1f8f86" stroke-width="9"></path>
+                    </g>
+                    <path d="M0 176Q260 128 620 164T1440 150V240H0z" fill="#082543"></path>
+                    <path d="M0 214Q400 180 800 206T1440 196V240H0z" fill="#041226"></path>
+                </svg>
+            </div>
+        </section>
+    </div>
+
+    <Gauge stops={stops} />
 </BaseLayout>

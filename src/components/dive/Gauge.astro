@@ -1,0 +1,22 @@
+---
+// Depth gauge pinned to the right edge on wide screens. It doubles as section navigation (src/scripts/main.ts moves the marker).
+interface Props {
+    stops: { id: string; label: string; depth: number }[];
+}
+const { stops } = Astro.props;
+---
+
+<nav class="gauge" data-gauge aria-label="Depth">
+    <ol>
+        {
+            stops.map((stop) => (
+                <li>
+                    <a href={`#${stop.id}`} data-depth={stop.depth}>
+                        <span>{stop.label}</span>
+                    </a>
+                </li>
+            ))
+        }
+    </ol>
+    <p data-gauge-readout aria-hidden="true">0 ft</p>
+</nav>

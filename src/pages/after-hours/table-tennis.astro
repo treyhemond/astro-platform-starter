@@ -23,14 +23,14 @@ const players = [0, 1];
         <div class="flex flex-wrap items-center justify-between gap-3">
             <label class="flex items-center gap-2 text-sm text-muted">
                 Match
-                <select data-best-of class="rounded-full border border-line bg-surface px-3 py-1.5 text-fg">
+                <select data-best-of class="rounded-full border border-line min-h-11 bg-surface px-3 py-1.5 text-fg">
                     <option value="1">Single game</option>
                     <option value="3">Best of 3</option>
                     <option value="5">Best of 5</option>
                     <option value="7">Best of 7</option>
                 </select>
             </label>
-            <p class="font-mono text-sm text-muted">Games <span data-games class="text-fg">0 – 0</span></p>
+            <p class="text-sm text-muted">Games <span data-games class="text-fg">0 – 0</span></p>
         </div>
 
         <div class="grid grid-cols-2 gap-3 sm:gap-5">
@@ -38,7 +38,7 @@ const players = [0, 1];
                 players.map((i) => (
                     <div
                         data-player={i}
-                        class="group/panel card overflow-hidden data-serving:border-accent/60 data-serving:shadow-[0_0_40px_-12px] data-serving:shadow-accent/50"
+                        class="group/panel card overflow-hidden data-serving:border-accent"
                     >
                         <input
                             data-name
@@ -52,10 +52,10 @@ const players = [0, 1];
                             data-point={i}
                             class="flex h-52 w-full cursor-pointer flex-col items-center justify-center gap-3 transition select-none hover:bg-white/[0.03] active:bg-white/[0.06] disabled:cursor-default sm:h-72"
                         >
-                            <span data-score class="text-gradient font-mono text-7xl font-bold tabular-nums sm:text-9xl">
+                            <span data-score class="text-7xl font-semibold tabular-nums sm:text-9xl">
                                 0
                             </span>
-                            <span class="text-xs font-medium text-accent opacity-0 transition group-data-serving/panel:opacity-100">Serving</span>
+                            <span class="text-sm font-medium text-accent opacity-0 transition group-data-serving/panel:opacity-100">Serving</span>
                             <span class="sr-only">Add a point for this player</span>
                         </button>
                     </div>
@@ -85,7 +85,7 @@ const players = [0, 1];
                 New match
             </button>
         </div>
-        <p class="text-xs text-subtle">Keyboard: ← and → score a point, Backspace undoes. The score is saved on this device.</p>
+        <p class="text-sm text-subtle">Keyboard: ← and → score a point, Backspace undoes. The score is saved on this device.</p>
     </div>
 </AfterHoursLayout>
 

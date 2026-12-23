@@ -21,7 +21,7 @@ const { title, description, emoji, date } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<ProseLayout title={title} description={description} back={{ href: site.afterHours.href, label: site.afterHours.title }} theme="after-hours" noindex>
+<ProseLayout title={title} description={description} back={{ href: site.afterHours.href, label: site.afterHours.title }} theme="after-hours">
     <Fragment slot="meta">
         <span class="text-base" aria-hidden="true">{emoji}</span>
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
