@@ -1,29 +1,29 @@
 ---
 title: '#1 in sales, every month'
-description: Topped the sales rankings among peers every month in a target-driven retail role by matching customers with the right plans.
+description: I led the sales rankings every month I worked at an authorized AT&T retailer, by matching people with plans that fit.
 category: Sales
 role: Sales Representative
-org: Alliance Mobile
+org: Alliance Mobile (authorized AT&T retailer)
 period: Aug 2023 – Feb 2024
 date: 2024-02-01
-featured: true
+art: school
 metrics:
   - value: '#1'
-    label: Sales rep among peers, every month
+    label: Among my peers, every month
   - value: Exceeded
-    label: Individual and store sales targets
+    label: My own targets and the store's
 ---
 
-## The role
+## The job
 
-A target-driven sales position in a fast-paced retail environment, measured against both individual and store sales targets.
+Alliance Mobile is an independent retailer authorized to sell AT&T. Every rep had a personal sales target, and the store had one too. It was a busy, fast-paced shop.
 
-## What I did
+## How I sold
 
-- Identified customer needs and matched them with tailored product and service plans, driving upsell and cross-sell revenue.
-- Built customer loyalty through empathetic, solutions-focused service.
+I started with what the customer needed, then matched them with a product and service plan that fit. Doing that well is what led to upgrades and add-ons, so the upselling and cross-selling came out of the conversation.
 
-## Results
+The other half was empathy. I tried to solve the actual problem in front of me, and that built loyalty.
 
-- Ranked **#1 sales representative among peers every month**.
-- Consistently exceeded individual and store sales targets.
+## What came of it
+
+I ranked **#1 among my peers every month** and consistently beat both my own targets and the store's.

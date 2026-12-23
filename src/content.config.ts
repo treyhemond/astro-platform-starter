@@ -19,16 +19,16 @@ const work = defineCollection({
         date: z.coerce.date(),
         /** Headline results shown on cards and at the top of the page. Keep values short ("$10K+", "#1"). */
         metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+        /** Illustration at the top of the story, which also sets how deep its water is. */
+        art: z.enum(['school', 'reef', 'whale', 'submarine']).default('school'),
         /** Press coverage, published work, etc. */
-        links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-        /** Featured work appears on the home page (up to four). */
-        featured: z.boolean().default(false),
+        links: z.array(z.object({ label: z.string(), source: z.string().optional(), href: z.string() })).default([]),
         /** Drafts are visible in `npm run dev` but excluded from production builds. */
         draft: z.boolean().default(false)
     })
 });
 
-/** Fun projects for the semi-hidden /after-hours section. */
+/** Fun projects for the /after-hours section. */
 const afterHours = defineCollection({
     loader: glob({ pattern: '**/[^_]*.md', base: './src/content/after-hours' }),
     schema: z.object({
@@ -48,16 +48,4 @@ const afterHours = defineCollection({
     })
 });
 
-const blog = defineCollection({
-    loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
-    schema: z.object({
-        title: z.string(),
-        description: z.string(),
-        pubDate: z.coerce.date(),
-        updatedDate: z.coerce.date().optional(),
-        tags: z.array(z.string()).default([]),
-        draft: z.boolean().default(false)
-    })
-});
-
-export const collections = { work, blog, afterHours };
+export const collections = { work, afterHours };

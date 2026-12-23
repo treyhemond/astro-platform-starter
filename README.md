@@ -1,11 +1,8 @@
 # Trey Hemond — personal site
 
-My professional site: a dark-themed [Astro](https://astro.build) site styled with [Tailwind CSS](https://tailwindcss.com) and deployed on [Netlify](https://www.netlify.com). It's fully static (no server functions) and a **work in progress** (v0.2).
+My personal site: an [Astro](https://astro.build) site styled with [Tailwind CSS](https://tailwindcss.com) and deployed on [Netlify](https://www.netlify.com). It's fully static (no server functions).
 
-It has two sides:
-
-- **The professional site:** home, work, resume and blog.
-- **After Hours** (`/after-hours`): a semi-hidden corner for fun projects to share with friends. It isn't in the menu, the sitemap or search results, and the only way in is a faint moon icon in the footer (or a link you send someone). It's **hidden, not private**: anyone with the link can open it.
+The home page is **a dive**: one illustrated page that starts at the Gulf surface and sinks to the sea floor, getting darker on the way. Work is in the shallows, personal things are deeper, and **After Hours** (`/after-hours`, games and side projects) is the treasure chest at the bottom. The other pages are `/work`, one page per project story, and a printable `/resume`.
 
 ## Quick start
 
@@ -15,6 +12,7 @@ It has two sides:
 | `npm run dev`   | Start the dev server at `localhost:4321` |
 | `npm run build` | Build the production site into `./dist/` |
 | `npm run check` | Type-check `.astro` and `.ts` files      |
+| `npm run pdf`   | Re-save the résumé PDF (see the script)  |
 
 ## Deploying
 
@@ -28,14 +26,14 @@ Netlify deploys every build of `main` to production. The free plan allows about 
 
 | I want to…                               | Edit                                                                                     |
 | :--------------------------------------- | :--------------------------------------------------------------------------------------- |
-| Update a job, skill, stat or education   | `src/data/resume.ts`. The home page, `/resume` and search-engine data all update from it |
-| Change the hero, bio, contact copy or nav | `src/config/site.ts`                                                                    |
+| Update a job, skill, stat or education   | `src/data/resume.ts`. `/resume`, the School list and search-engine data all update from it. Then refresh the download: `npm run build`, `npm run preview`, and `npm run pdf` in a second terminal |
+| Change home page copy or section order    | `src/pages/index.astro`                                                                  |
+| Change nav, links or the After Hours intro | `src/config/site.ts`                                                                    |
 | Add a case study                         | Copy `src/content/work/_template.md` to a new file and fill it in                        |
-| Write a blog post                        | Copy `src/content/blog/_template.md` to a new file and fill it in                        |
 | Add something to After Hours             | Copy `src/content/after-hours/_template.md`. For an interactive page, also add a `.astro` page in `src/pages/after-hours/` (see `table-tennis.astro`) |
-| Add a headshot                           | Save it as `src/assets/headshot.jpg` (or `.png`/`.webp`). It shows up in About, optimized automatically |
-| Re-theme colors or fonts                 | The `@theme` block at the top of `src/styles/globals.css`                                |
-| Add, remove or reorder homepage sections | `src/pages/index.astro` (each section is a component in `src/components/home/`)          |
+| Change the photo                         | Replace `src/assets/headshot.jpg` (square, 440 px or larger)                             |
+| Re-theme colors or fonts                 | `src/styles/globals.css` for all pages, `src/styles/dive.css` for the home page and stories |
+| Change an illustration                   | The inline SVGs in `src/components/dive/`                                                |
 | Add a page                               | Create `src/pages/<name>.astro` using `BaseLayout`, then add it to `nav` in the config   |
 | Add an icon                              | Paste the SVG's inner markup into `src/lib/icons.ts`                                     |
 
@@ -44,7 +42,6 @@ Content notes:
 - The file name becomes the URL: `src/content/work/my-campaign.md` → `/work/my-campaign`.
 - `draft: true` shows an entry in `npm run dev` but leaves it out of production builds.
 - Files starting with `_` are ignored, so the templates never appear on the site.
-- Case studies with `featured: true` show on the home page (up to four).
 - After Hours cards link to the entry's own page by default, or to `href` if set (a custom page or an external link like a playlist or photo album).
 - The social preview image (`public/og-image.png`, 1200×630) is a static file. Regenerate it if your headline or numbers change.
 
@@ -52,51 +49,28 @@ Content notes:
 
 ```
 src/
-├── config/site.ts        # Identity, nav, links and page copy
-├── data/resume.ts        # Career facts: experience, leadership, skills, stats, education
-├── content.config.ts     # Schemas for the work and blog collections
-├── content/
-│   ├── work/*.md         # One file per case study
-│   ├── blog/*.md         # One file per post
-│   └── after-hours/*.md  # One file per fun project (semi-hidden section)
-├── assets/               # Optional headshot.jpg (picked up automatically)
-├── components/
-│   ├── layout/           # BaseHead (SEO/meta), Header, Footer, Logo
-│   ├── ui/               # Reusable pieces: Section, PageHeader, Timeline, Icon, CopyButton…
-│   ├── home/             # Home page sections: Hero, StatsCard, PressStrip, About, Experience…
-│   └── work/ blog/ after-hours/  # Cards and list items for content
-├── layouts/
-│   ├── BaseLayout.astro  # HTML shell used by every page
-│   ├── ProseLayout.astro # Long-form pages (posts, case studies)
-│   └── AfterHoursLayout.astro # Warm theme + noindex for /after-hours
-├── lib/                  # Content queries, formatting, icons, structured data
-├── scripts/main.ts       # Progressive enhancements (reveal, count-up, copy, print, mobile menu)
-├── styles/globals.css    # Design tokens, component classes and print styles
-└── pages/                # Routes: /, /work, /resume, /blog, /after-hours, 404, robots.txt
-netlify.toml              # Build settings, Node version, caching and security headers
+├── pages/                # /, /work, /resume, /after-hours, 404, robots.txt
+├── config/site.ts        # Identity, nav and links
+├── data/resume.ts        # Career facts: experience, leadership, skills, education
+├── content/work/*.md     # One file per project story
+├── content/after-hours/  # One file per fun project
+├── components/dive/      # Home page illustrations and the depth gauge
+├── components/layout/    # BaseHead (SEO/meta), Header, Footer
+├── layouts/              # BaseLayout, ProseLayout, AfterHoursLayout (night theme)
+├── scripts/main.ts       # Header, phone menu, depth gauge, copy and print buttons
+└── styles/               # globals.css (tokens, shared classes, print) and dive.css (home page and stories)
 ```
 
-A sitemap (`/sitemap-index.xml`) is generated on every build. It covers the professional pages only.
+## Design notes
 
-## Design system
-
-- **Tokens:** colors are defined once as CSS variables (`--color-canvas`, `--color-surface`, `--color-fg`, `--color-muted`, `--color-accent`, `--color-accent-2`…) and become Tailwind utilities like `bg-surface`, `text-muted` and `border-line`. A print block redefines them for black-on-white output.
-- **Component classes:** `.container-page`, `.card`, `.btn` / `.btn-ghost` / `.btn-lg`, `.eyebrow`, `.tag`, `.link`, `.prose`, `.text-gradient`, `.resume-section`.
-- **Interaction hooks**, all optional and safe without JavaScript:
-  - `data-reveal`: fade in on scroll; add `data-reveal-delay="100"` to stagger.
-  - `data-spotlight`: cursor-following glow on a `.card`.
-  - `data-count="5000"`: number counts up when it appears, with optional `data-prefix` and `data-suffix`.
-  - `data-copy`, `data-print`: copy and print buttons.
-
-  Motion respects `prefers-reduced-motion`.
-- **Printing:** `/resume` prints (or saves as PDF) as a one-page, black-on-white document.
-- **Themes:** `BaseLayout` takes a `theme` prop. `after-hours` swaps the accents to a warm sunset palette (see the `[data-theme]` block in `globals.css`).
+- Each home page section's gradient starts on the color the previous one ended on. Keep that chain if you add a section, and add it to `stops` in `index.astro` so the depth gauge knows about it.
+- Animations only move things (CSS transforms), and all of them stop under `prefers-reduced-motion`.
+- Each result appears once on the home page. Political organization names stay in the stories and the résumé.
+- `/resume` prints as one black-on-white page.
 
 ## Roadmap ideas
 
-- [ ] Add a headshot (`src/assets/headshot.jpg`)
-- [ ] More After Hours projects: trip recaps, playlists, game-night tools
-- [ ] Links to the press coverage in the case studies (`links` in the front matter)
-- [ ] More blog posts, then add the `LatestPosts` section back to the home page
-- [ ] RSS feed for the blog (`@astrojs/rss`)
+- [ ] Links to the national press coverage (`links` in the press story's front matter)
+- [ ] Road trip photos
+- [ ] More After Hours projects
 - [ ] Custom domain in Netlify

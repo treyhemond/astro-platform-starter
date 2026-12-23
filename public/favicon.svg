@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a78bfa" />
-      <stop offset="1" stop-color="#22d3ee" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)" />
-  <text x="32" y="42" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#0b0a14">TH</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><path fill="#ffc98f" d="M0 0h64v64H0z"/><circle cx="32" cy="30" r="17" fill="#e8553a"/><path fill="#8fe0dc" d="M0 33q8-6 16 0t16 0 16 0 16 0v31H0z"/><path fill="#0a5985" d="M0 45q8-6 16 0t16 0 16 0 16 0v19H0z"/></g></svg>

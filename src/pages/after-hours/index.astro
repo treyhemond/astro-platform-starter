@@ -1,7 +1,6 @@
 ---
 import AfterHoursLayout from '../../layouts/AfterHoursLayout.astro';
 import ProjectCard from '../../components/after-hours/ProjectCard.astro';
-import Icon from '../../components/ui/Icon.astro';
 import { site } from '../../config/site';
 import { getAfterHours } from '../../lib/content';
 
@@ -9,24 +8,16 @@ const entries = await getAfterHours();
 ---
 
 <AfterHoursLayout title={site.afterHours.title} description="Fun projects and things to share with friends.">
-    <header class="pb-12 sm:pb-16">
-        <p class="eyebrow mb-5" data-reveal>
-            <Icon name="moon" class="size-3.5" />
-            Off the clock
-        </p>
-        <h1 class="text-5xl tracking-tighter sm:text-6xl" data-reveal data-reveal-delay="60">
-            <span class="text-gradient">{site.afterHours.title}</span>
-        </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl" data-reveal data-reveal-delay="120">{site.afterHours.intro}</p>
+    <header class="pb-12">
+        <h1>{site.afterHours.title}</h1>
+        <p class="mt-5 max-w-[55ch] text-lg text-muted">{site.afterHours.intro}</p>
     </header>
 
     {
         entries.length > 0 ? (
             <div class="grid gap-5 sm:grid-cols-2">
-                {entries.map((entry, i) => (
-                    <div data-reveal data-reveal-delay={String((i % 2) * 100)}>
-                        <ProjectCard entry={entry} class="h-full" />
-                    </div>
+                {entries.map((entry) => (
+                    <ProjectCard entry={entry} class="h-full" />
                 ))}
             </div>
         ) : (
@@ -34,7 +25,5 @@ const entries = await getAfterHours();
         )
     }
 
-    <p class="mt-16 text-sm text-subtle" data-reveal>
-        Looking for the professional stuff? <a href="/" class="link text-muted">Head back to the main site</a>.
-    </p>
+    <p class="mt-14"><a href="/" class="link text-accent">Swim back up</a></p>
 </AfterHoursLayout>

@@ -1,5 +1,5 @@
 ---
-// Layout for the semi-hidden After Hours section: warm theme, hidden from search engines.
+// Layout for the After Hours section: the night theme.
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site } from '../config/site';
@@ -16,12 +16,12 @@ interface Props {
 const { title, description, back = false, wide = false } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} theme="after-hours" noindex>
-    <div class:list={['container-page pt-10 pb-20 sm:pt-16 sm:pb-28', wide ? 'max-w-5xl' : 'max-w-4xl']}>
+<BaseLayout title={title} description={description} theme="after-hours">
+    <div class:list={['container-page pt-8 pb-20 sm:pb-28', wide ? 'max-w-5xl' : 'max-w-4xl']}>
         {
             back && (
-                <a href={site.afterHours.href} class="group mb-8 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
-                    <Icon name="arrow-left" class="size-4 transition-transform group-hover:-translate-x-0.5" />
+                <a href={site.afterHours.href} class="link mb-6 inline-flex min-h-11 items-center gap-2 text-accent">
+                    <Icon name="arrow-left" class="size-4" />
                     {site.afterHours.title}
                 </a>
             )

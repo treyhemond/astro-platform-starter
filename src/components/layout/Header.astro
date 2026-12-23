@@ -1,27 +1,30 @@
 ---
-import Logo from './Logo.astro';
 import Icon from '../ui/Icon.astro';
 import { site } from '../../config/site';
 
+interface Props {
+    /** White text, for pages that start on dark water. */
+    light?: boolean;
+}
+
+const { light = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => !href.includes('#') && href !== '/' && (path === href || path.startsWith(`${href}/`));
+const isActive = (href: string) => !href.includes('#') && (path === href || path.startsWith(`${href}/`));
 ---
 
-<header data-header class="group/header sticky top-0 z-50 print:hidden border-b border-transparent transition-colors duration-300 data-[scrolled]:border-line data-[scrolled]:bg-canvas/75 data-[scrolled]:backdrop-blur-xl">
+<!-- Transparent over the sky, solid navy once scrolled (data-solid, set in src/scripts/main.ts). -->
+<header data-header data-light={light ? "" : undefined} class="site-header inset-x-0 top-0 z-50 print:hidden">
     <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
-        <a href="/" class="rounded-xl" aria-label={`${site.name} — home`}>
-            <Logo />
-        </a>
+        <a href="/" class="inline-flex min-h-11 items-center text-lg font-semibold">{site.name}</a>
 
-        <!-- Desktop navigation -->
-        <ul class="hidden items-center gap-1 md:flex">
+        <ul class="hidden items-center gap-1 sm:flex">
             {
                 site.nav.map((item) => (
                     <li>
                         <a
                             href={item.href}
                             aria-current={isActive(item.href) ? 'page' : undefined}
-                            class="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:bg-white/[0.06] aria-[current=page]:text-fg"
+                            class="inline-flex min-h-11 items-center px-3.5 underline-offset-8 hover:underline aria-[current=page]:underline"
                         >
                             {item.label}
                         </a>
@@ -29,41 +32,52 @@ const isActive = (href: string) => !href.includes('#') && href !== '/' && (path 
                 ))
             }
         </ul>
-        <a href="/#contact" class="btn hidden px-4 py-2 md:inline-flex">Get in touch</a>
 
-        <!-- Mobile menu toggle (src/scripts/main.ts) -->
-        <button
-            type="button"
-            data-menu-toggle
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            class="group/toggle -mr-2 grid size-10 place-items-center rounded-full text-fg md:hidden"
-        >
-            <span class="sr-only">Toggle menu</span>
-            <Icon name="menu" class="size-5 group-aria-expanded/toggle:hidden" />
-            <Icon name="x" class="hidden size-5 group-aria-expanded/toggle:block" />
+        <button type="button" hidden data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" class="group -mr-2.5 grid size-11 cursor-pointer place-items-center sm:hidden">
+            <span class="sr-only">Menu</span>
+            <Icon name="menu" class="size-6 group-aria-expanded:hidden" />
+            <Icon name="x" class="hidden size-6 group-aria-expanded:block" />
         </button>
     </nav>
 
-    <div id="mobile-menu" data-menu hidden class="border-t border-line bg-canvas/95 backdrop-blur-xl md:hidden">
-        <ul class="container-page flex flex-col py-4">
+    <div id="mobile-menu" data-menu hidden class="sm:hidden">
+        <ul class="container-page flex flex-col pb-5">
             {
                 site.nav.map((item) => (
                     <li>
-                        <a
-                            href={item.href}
-                            aria-current={isActive(item.href) ? 'page' : undefined}
-                            class="flex items-center justify-between border-b border-line py-3.5 text-lg text-fg/90 aria-[current=page]:text-accent"
-                        >
+                        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="flex min-h-12 items-center text-xl aria-[current=page]:underline">
                             {item.label}
-                            <Icon name="arrow-right" class="size-4 text-subtle" />
                         </a>
                     </li>
                 ))
             }
-            <li class="pt-5">
-                <a href="/#contact" class="btn w-full">Get in touch</a>
-            </li>
         </ul>
     </div>
 </header>
+
+<style>
+    .site-header {
+        position: absolute;
+        color: #07304a;
+        transition:
+            background-color 0.25s,
+            color 0.25s;
+    }
+
+    :global(.js) .site-header {
+        position: fixed;
+    }
+
+    .site-header[data-light],
+    .site-header[data-solid] {
+        color: #fff;
+    }
+
+    .site-header[data-solid] {
+        background: #07304a;
+    }
+
+    .site-header :focus-visible {
+        outline-color: currentColor;
+    }
+</style>

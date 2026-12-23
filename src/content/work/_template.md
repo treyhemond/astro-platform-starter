@@ -8,13 +8,14 @@ role: Your title
 org: Organization name
 period: Jan 2025 – Present
 date: 2025-01-01 # used for sorting, newest first
-featured: false # true = show on the home page (up to four)
+art: school # school | reef | whale | submarine
 draft: true # drafts show in `npm run dev` only
 metrics: # headline results; keep values short
   - value: $10K+
     label: What the number means
 links: # optional: press coverage, published work…
-  - label: Coverage in Example News
+  - label: Headline of the article
+    source: Example News, January 2025
     href: https://example.com/article
 ---
 

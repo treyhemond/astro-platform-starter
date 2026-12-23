@@ -1,0 +1,14 @@
+---
+// A school of yellow fish following one coral-colored leader. [x, y, scale]
+const followers = [
+    [300, 96, 0.9], [292, 214, 0.95], [214, 60, 0.75], [222, 152, 1], [206, 262, 0.8], [138, 112, 0.8],
+    [128, 206, 0.9], [120, 300, 0.65], [62, 60, 0.6], [48, 158, 0.75], [36, 250, 0.65]
+];
+---
+
+<svg viewBox="0 0 560 360" aria-hidden="true">
+    <g class="swim-slow" style="--body:#ffc93c;--fin:#e89a1c">
+        {followers.map(([x, y, s]) => <use href="#fish" transform={`translate(${x} ${y}) scale(${s})`} />)}
+    </g>
+    <g class="swim" style="--body:#f2694b;--fin:#c23f26"><use href="#fish" transform="translate(436 168) scale(2.1)"></use></g>
+</svg>

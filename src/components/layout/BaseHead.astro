@@ -1,9 +1,8 @@
 ---
 // Everything that goes in <head>: meta tags, fonts, favicon and social previews.
 import '../../styles/globals.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
-import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '@fontsource-variable/lexend/wght.css';
+import lexendWoff2 from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 import { site } from '../../config/site';
 
 export interface Props {
@@ -13,12 +12,14 @@ export interface Props {
     /** Absolute or root-relative URL of a 1200×630 social preview image. */
     image?: string;
     type?: 'website' | 'article';
-    /** Ask search engines not to index this page (used by /after-hours). */
+    /** Ask search engines not to index this page. */
     noindex?: boolean;
+    /** Dark browser chrome, for the After Hours pages. */
+    dark?: boolean;
 }
 
-const { title, description = site.description, image = site.ogImage, type = 'website', noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+const { title, description = site.description, image = site.ogImage, type = 'website', noindex = false, dark = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
 // `site` is set from Netlify's URL env var in astro.config.mjs; canonical/OG URLs need it to be absolute.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefined;
@@ -30,14 +31,13 @@ const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefin
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
 <meta name="generator" content={Astro.generator} />
-<meta name="theme-color" content="#07080c" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content={dark ? "#0a4674" : "#ffc98f"} />
 {canonical && <link rel="canonical" href={canonical} />}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={lexendWoff2} crossorigin />
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.name} />
@@ -49,7 +49,7 @@ const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefin
 {imageUrl && <meta property="og:image:height" content="630" />}
 <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
 
-<!-- Flag JS support before first paint so scroll-reveal styles only apply when they can be undone. -->
+<!-- Flag JS support before first paint, so the header is only sticky when it can also turn solid. -->
 <script is:inline>
     document.documentElement.classList.add('js');
 </script>

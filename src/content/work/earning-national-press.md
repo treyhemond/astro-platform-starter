@@ -1,32 +1,40 @@
 ---
 title: Earning national press for a campus organization
-description: Directed PR for the largest political organization at the University of Florida during a presidential election year, landing coverage in the Wall Street Journal and the Associated Press.
+description: I ran public relations for the largest political organization at the University of Florida through a presidential election year.
 category: Communications & PR
 role: Public Relations Director
 org: University of Florida College Democrats
 period: Jan 2019 – May 2021
 date: 2021-05-01
-featured: true
+art: reef
 metrics:
   - value: WSJ · AP
-    label: Plus ABC Canberra — earned media secured
+    label: Coverage earned, plus ABC News (Australia)
   - value: ~20%
     label: Growth in event attendance and membership
   - value: 100+
-    label: Members in the largest political organization on campus
+    label: Members
+links:
+  - label: Student organizations navigate pandemic to register and mobilize voters in Alachua County
+    source: The Independent Florida Alligator, September 2020
+    href: https://www.alligator.org/article/2020/09/student-organizations-navigate-pandemic-to-register-and-mobilize-voters-in-alachua-county
+  - label: UF student political organizations host virtual and in-person watch parties for the first presidential debate
+    source: The Independent Florida Alligator, September 2020
+    href: https://www.alligator.org/article/2020/09/uf-student-political-organizations-host-virtual-and-in-person-watch-parties-for-the-first-presidential-debate
 ---
 
-## The context
+## The job
 
-The UF College Democrats was the largest political organization on campus, with more than 100 members, heading into a presidential election year.
+The UF College Democrats was the largest political organization on campus, with more than 100 members. I was its public relations director for more than two years, including the 2020 election.
 
-## What I did
+I wrote the press releases, set up the interviews, spoke for the group on the record and managed crisis communications.
 
-- Directed the organization's public relations.
-- Wrote press releases and coordinated interviews.
-- Managed crisis communications.
+## When campus emptied out
 
-## Results
+In fall 2019, the group registered 427 voters in Alachua County. By the next fall, the pandemic meant we couldn't walk up to people with a clipboard.
 
-- Secured earned media in **the Wall Street Journal**, **the Associated Press** and **ABC Canberra**.
-- Drove an approximately **20% increase** in event attendance and membership.
+We moved to social media, phone banking and text banking, and held our meetings on Zoom. Part of my job was explaining that shift to reporters while it was happening.
+
+## What came of it
+
+We earned coverage in **the Wall Street Journal**, **the Associated Press** and **ABC News (Australia)**. Event attendance and membership grew by about **20%**.

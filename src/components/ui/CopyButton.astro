@@ -14,10 +14,10 @@ const { value, label } = Astro.props;
     type="button"
     data-copy={value}
     hidden
-    class="group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs text-muted transition hover:bg-white/[0.06] hover:text-fg"
+    class="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 underline-offset-4 hover:underline"
 >
-    <Icon name="copy" class="size-3.5 group-data-copied:hidden" />
-    <Icon name="check" class="hidden size-3.5 text-emerald-400 group-data-copied:block" />
-    <span data-copy-status aria-live="polite">Copy</span>
+    <Icon name="copy" class="size-4 group-data-copied:hidden" />
+    <Icon name="check" class="hidden size-4 group-data-copied:block" />
+    <span data-copy-status aria-live="polite">Copy address</span>
     <span class="sr-only">{label}</span>
 </button>

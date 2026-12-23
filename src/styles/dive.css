@@ -1,0 +1,642 @@
+/* The home page, plus the underwater parts of /work. Each section's gradient starts on the color the one above it ended on,
+   so the water gets steadily darker however tall the sections turn out to be.
+   Lives in the components layer so Tailwind utilities in the markup still win. The order is
+   repeated here because this file can load before globals.css. */
+@layer theme, base, components, utilities;
+
+@layer components {
+.dive {
+    overflow-x: clip;
+    color: #fff;
+}
+
+.dive section {
+    position: relative;
+}
+
+.dive .container-page {
+    position: relative;
+}
+
+.dive h2 {
+    font-size: clamp(2.1rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    max-width: 14ch;
+}
+
+.dive p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.dive .text {
+    max-width: 33rem;
+    margin-top: 1.25rem;
+}
+
+.dive svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.dive .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--color-sun);
+}
+
+/* The shallows are the lightest water, so small links need a paler yellow for 4.5:1. */
+.dive #sales .link {
+    color: #ffda70;
+}
+
+.dive :focus-visible {
+    outline-color: var(--color-sun);
+}
+
+/* Surface */
+.sky {
+    position: relative;
+    height: clamp(17rem, 30vw, 25rem);
+    background: linear-gradient(var(--color-sky-1), var(--color-sky-2));
+}
+
+.sky .sun {
+    position: absolute;
+    left: 40%;
+    bottom: -1.5rem;
+    width: clamp(6rem, 13vw, 10rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff8d5c;
+}
+
+.sky .cloud {
+    position: absolute;
+    width: clamp(6rem, 13vw, 11rem);
+}
+
+.sky .far {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(3rem, 6vw, 5rem);
+    background: var(--color-foam);
+}
+
+.sky .far .waves {
+    --wave: var(--color-foam);
+    inset: -23px 0 auto;
+}
+
+.buoy {
+    position: absolute;
+    right: max(2rem, calc(50vw - 33rem));
+    bottom: -2.25rem;
+    width: clamp(12.5rem, 25vw, 20rem);
+}
+
+.buoy img {
+    position: absolute;
+    inset: 15.5%;
+    width: 69%;
+    height: 69%;
+    border-radius: 50%;
+}
+
+.sea {
+    position: relative;
+    background: linear-gradient(#117d96, #0a6c94 9rem);
+    padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(5rem, 9vw, 9rem);
+}
+
+.sea > .waves {
+    --wave: #117d96;
+    inset: -23px 0 auto;
+}
+
+.dive h1 {
+    font-size: clamp(2.6rem, 6.6vw, 5.5rem);
+    line-height: 1.04;
+    max-width: 17ch;
+}
+
+.dive .btn {
+    background: var(--color-sun);
+    color: #07304a;
+}
+
+.dive .btn-ghost {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+}
+
+.dive .hero-fish {
+    display: none;
+}
+
+/* Depth colors */
+.sales {
+    background: linear-gradient(#0a6c94, #0a5985);
+}
+.press {
+    background: linear-gradient(#0a5985, #0a4674);
+}
+.organizing {
+    background: linear-gradient(#0a4674, #08325a);
+}
+.deep {
+    background: linear-gradient(#08325a, #061f3e);
+}
+.floor {
+    background: linear-gradient(#061f3e, #051730);
+}
+
+.sales,
+.organizing,
+.deep {
+    padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.split {
+    display: grid;
+    align-items: center;
+    gap: 3rem 4rem;
+}
+
+/* Sales */
+.dive .huge {
+    font-size: clamp(8rem, 24vw, 19rem);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: var(--color-sun);
+}
+
+/* Press */
+.press {
+    padding-block: clamp(4rem, 9vw, 8rem) 0;
+}
+
+.outlets {
+    margin-top: 2rem;
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-sun);
+}
+
+.reef {
+    width: calc(100% + 1.25rem);
+    max-width: 40rem;
+    margin: 0 -1.25rem 0 auto;
+}
+
+/* Organizing */
+.whale {
+    width: 112%;
+    max-width: 70rem;
+    margin: 0 0 2.5rem -6%;
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 2rem;
+    margin-top: 2.75rem;
+}
+
+.figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+
+.figures dd {
+    font-size: clamp(2.1rem, 5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-sun);
+}
+
+.figures dt {
+    margin-top: 0.35rem;
+    max-width: 14rem;
+}
+
+/* Deep */
+.facts {
+    display: grid;
+    gap: 2.5rem 3.5rem;
+    margin-top: 3.5rem;
+}
+
+.facts h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.facts li + li {
+    margin-top: 0.75rem;
+}
+
+/* Sea floor */
+.floor {
+    padding-block: clamp(4rem, 9vw, 8rem) clamp(9rem, 20vw, 15rem);
+}
+
+.floor .ground {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: clamp(9rem, 20vw, 15rem);
+}
+
+.floor .ground svg {
+    height: 100%;
+}
+
+.chest {
+    display: block;
+    width: min(100%, 24rem);
+    justify-self: center;
+    text-align: center;
+    text-decoration: none;
+}
+
+.chest strong {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-sun);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.chest:hover strong {
+    text-decoration-thickness: 3px;
+}
+
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* Depth gauge: wide screens with JavaScript only. */
+.gauge {
+    display: none;
+}
+
+@media (min-width: 64rem) {
+    .dive .hero-fish {
+        display: block;
+        position: absolute;
+        right: 2rem;
+        bottom: -1rem;
+        width: 21rem;
+    }
+
+    .split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split.wide-right {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .press .split {
+        align-items: end;
+    }
+
+    .press .text-block {
+        padding-bottom: clamp(5rem, 9vw, 8rem);
+    }
+
+    .reef {
+        width: calc(100% + max(2rem, 50vw - 36rem + 2rem));
+        max-width: 54rem;
+        margin-right: 0;
+    }
+
+    .figures {
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+    }
+
+    .facts {
+        grid-template-columns: 1.3fr 1fr 1fr;
+    }
+}
+
+/* Project stories (/work/*) */
+.story-top {
+    position: relative;
+    padding-block: 6.5rem 5rem;
+    background: linear-gradient(var(--from), var(--to));
+}
+
+/* Yellow is only strong enough for large text in the shallowest water. */
+.dive.story-top .link {
+    color: #fff;
+}
+
+.story-top > .waves {
+    --wave: var(--color-canvas);
+}
+
+.dive.story-top h1 {
+    font-size: clamp(2.2rem, 5vw, 3.75rem);
+    line-height: 1.06;
+    margin-top: 0.5rem;
+}
+
+.story-art {
+    max-width: 34rem;
+}
+
+/* The reef's ledge is cut straight on the right, so it always sits against an edge. */
+.story-art[data-art='reef'] {
+    max-width: none;
+    margin-right: calc(-1 * max(2rem, 50vw - 34rem));
+}
+
+.story-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 4rem;
+    margin-top: 2.5rem;
+}
+
+.story-figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    max-width: 15rem;
+}
+
+.story-figures dd {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-sun);
+}
+
+.story-body {
+    display: grid;
+    gap: 2.5rem 5rem;
+    padding-block: 3.5rem 6rem;
+}
+
+.story-meta {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+}
+
+.story-meta dt {
+    font-size: 0.875rem;
+    color: var(--color-subtle);
+}
+
+.story-meta dd {
+    font-weight: 500;
+}
+
+@media (min-width: 64rem) {
+    .story-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        align-items: center;
+        gap: 4rem;
+    }
+
+    .story-body {
+        grid-template-columns: 14rem minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 63.99rem) {
+    .story-art {
+        margin-top: 2rem;
+    }
+}
+
+/* Story thumbnails on /work */
+.work-tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 1.5rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: linear-gradient(var(--from), var(--to));
+}
+
+.work-tile svg {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.work-tile[data-art='reef'] {
+    padding: 1rem 0 0;
+}
+
+.work-tile[data-art='reef'] svg {
+    width: auto;
+    justify-self: end;
+}
+
+/* Short laptop screens: less sky, so the buttons stay on the first screen. */
+@media (min-width: 64rem) and (max-height: 50rem) {
+    .sky {
+        height: 17rem;
+    }
+
+    .buoy {
+        width: 14.5rem;
+    }
+
+    .sea {
+        padding-top: 2rem;
+    }
+}
+
+@media (min-width: 84rem) {
+    .js .gauge {
+        --at: 0;
+        display: block;
+        position: fixed;
+        z-index: 40;
+        right: 1.5rem;
+        top: 64%;
+        height: 19rem;
+        translate: 0 -50%;
+        color: #fff;
+    }
+
+    .gauge ol {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        border-right: 2px solid rgb(255 255 255 / 0.55);
+    }
+
+    .gauge li {
+        height: 0;
+    }
+
+    .gauge a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-left: auto;
+        translate: 0 -50%;
+    }
+
+    .gauge a::after {
+        content: '';
+        width: 12px;
+        height: 2px;
+        background: #fff;
+    }
+
+    .gauge a span {
+        position: absolute;
+        right: 2.75rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 0.4rem;
+        background: #07304a;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        opacity: 0;
+    }
+
+    .gauge a:hover span,
+    .gauge a:focus-visible span {
+        opacity: 1;
+    }
+
+    .gauge [data-gauge-readout] {
+        position: absolute;
+        right: 0;
+        top: calc(var(--at) * 100%);
+        translate: 0 -50%;
+        padding: 0.15rem 0.65rem;
+        border-radius: 1rem;
+        background: var(--color-sun);
+        color: #07304a;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+}
+
+/* Motion: transforms only, slow, and switched off entirely by prefers-reduced-motion (globals.css). */
+.dive .waves {
+    right: -240px;
+    animation: roll 14s linear infinite;
+}
+
+.dive .far .waves {
+    animation-duration: 22s;
+    animation-direction: reverse;
+}
+
+.buoy {
+    animation: bob 6s ease-in-out infinite alternate;
+}
+
+.dive .bob, .work-tile .bob {
+    animation: bob 7s ease-in-out infinite alternate;
+}
+
+.dive .swim, .work-tile .swim {
+    animation: swim 7s ease-in-out infinite alternate;
+}
+
+.dive .swim-slow, .work-tile .swim-slow {
+    animation: swim 10s ease-in-out infinite alternate;
+}
+
+.dive .drift, .work-tile .drift {
+    animation: drift 16s ease-in-out infinite alternate;
+}
+
+.dive .float, .work-tile .float {
+    animation: float 9s ease-in-out infinite alternate;
+}
+
+.dive .float-2, .work-tile .float-2 {
+    animation-delay: -4s;
+}
+
+.dive .sway, .work-tile .sway {
+    transform-origin: 122px 358px;
+    animation: sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes roll {
+    from {
+        transform: translateX(-240px);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes bob {
+    from {
+        transform: translateY(-5px) rotate(-1.5deg);
+    }
+    to {
+        transform: translateY(5px) rotate(1.5deg);
+    }
+}
+@keyframes swim {
+    from {
+        transform: translateX(-10px);
+    }
+    to {
+        transform: translateX(16px);
+    }
+}
+@keyframes drift {
+    from {
+        transform: translate(24px, 6px);
+    }
+    to {
+        transform: translate(-24px, -6px);
+    }
+}
+@keyframes float {
+    from {
+        transform: translateY(14px);
+    }
+    to {
+        transform: translateY(-14px);
+    }
+}
+@keyframes sway {
+    from {
+        transform: rotate(-4deg);
+    }
+    to {
+        transform: rotate(4deg);
+    }
+}
+}
