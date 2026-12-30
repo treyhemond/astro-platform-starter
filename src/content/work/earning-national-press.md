@@ -1,5 +1,5 @@
 ---
-title: Earning national press for a campus organization
+title: Handling national press for a campus organization
 description: I ran public relations for the largest political organization at the University of Florida through a presidential election year.
 category: Communications & PR
 role: Public Relations Director
@@ -9,7 +9,7 @@ date: 2021-05-01
 art: reef
 metrics:
   - value: WSJ · AP
-    label: Coverage earned, plus ABC News (Australia)
+    label: Interviews handled, plus ABC News (Australia)
   - value: ~20%
     label: Growth in event attendance and membership
   - value: 100+
@@ -37,4 +37,4 @@ We moved to social media, phone banking and text banking, and held our meetings 
 
 ## What came of it
 
-We earned coverage in **the Wall Street Journal**, **the Associated Press** and **ABC News (Australia)**. Event attendance and membership grew by about **20%**.
+I handled interviews with **the Wall Street Journal**, **the Associated Press** and **ABC News (Australia)**. Event attendance and membership grew by about **20%**.

@@ -23,7 +23,7 @@ export const resume = {
     location: { city: 'Palm Harbor', region: 'FL' },
 
     summary:
-        'Client-focused sales and service professional with an M.S. in Business Management from the University of Florida. Ranked #1 sales representative every month at an authorized AT&T retailer and has provided polished, client-facing service at catered events since 2016. Also led a PR strategy that earned coverage in the Wall Street Journal and the Associated Press, and brings campaign outreach experience (5,000+ voter calls, $10,000+ raised).',
+        'Client-focused sales and service professional with an M.S. in Business Management from the University of Florida. Ranked #1 sales representative every month at an authorized AT&T retailer and has provided polished, client-facing service at catered events since 2016. Also handled interviews with the Wall Street Journal and the Associated Press as a PR director, and brings campaign outreach experience (5,000+ voter calls, $10,000+ raised).',
 
     skills: [
         {
@@ -87,7 +87,7 @@ export const resume = {
             start: '2019-01',
             end: '2021-05',
             bullets: [
-                'Directed PR for the largest political organization on campus (100+ members) during a presidential election year, securing earned media in the Wall Street Journal, the Associated Press, and ABC News (Australia).',
+                'Directed PR for the largest political organization on campus (100+ members) during a presidential election year, handling interviews with the Wall Street Journal, the Associated Press, and ABC News (Australia).',
                 'Wrote press releases, coordinated interviews, and managed crisis communications; drove an approximately 20% increase in event attendance and membership.'
             ]
         },
