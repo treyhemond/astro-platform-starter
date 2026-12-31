@@ -26,7 +26,7 @@ export const site = {
     tagline: 'Sales and communications',
     /** Default meta description for search engines and link previews. */
     description:
-        'Trey Hemond works in sales and communications in Palm Harbor, Florida: #1 in sales every month, and press coverage in the Wall Street Journal and the Associated Press.',
+        'Trey Hemond works in sales and communications in Palm Harbor, Florida: #1 in sales every month, and a PR director who handled interviews with the Wall Street Journal and the Associated Press.',
     /** Default social preview image (1200×630) in /public. */
     ogImage: '/og-image.png',
 
