@@ -18,9 +18,9 @@ The home page is **a dive**: one illustrated page that starts at the Gulf surfac
 
 Netlify deploys every build of `main` to production. The free plan allows about **20 production deploys a month** (300 credits at 15 credits per deploy), so changes ship in batches:
 
-1. **Work on a branch and open a pull request.** Netlify builds a free Deploy Preview with its own URL for checking the changes.
-2. **Merge when ready.** The merge is one production deploy for the whole batch.
-3. **Docs-only commits** (like this README) can go straight to `main` with `[skip netlify]` in the commit message, which skips the build. Don't use the tag on pull request commits: a squash merge would carry it into `main` and skip the deploy.
+1. **Verify locally and push batched edits directly to `main`:** run `npm run build && npm run check`, then push.
+2. **Use a branch/PR Deploy Preview** only for major redesigns or when you want a preview URL before merging (previews are free).
+3. **Docs-only commits** (like this README) go straight to `main` with `[skip netlify]` in the commit message, which skips the build. Don't use the tag on pull request commits: a squash merge would carry it into `main` and skip the deploy.
 
 ## Making changes
 
